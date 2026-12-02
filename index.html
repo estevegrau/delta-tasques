@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24324F">
+<title>Tasques DELTA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body>
+<header>
+  <h1><img src="icona.svg" alt="" class="logo">Tasques DELTA</h1>
+  <div class="capc-dreta">
+    <span id="estat" class="estat"></span>
+    <button id="recarrega" class="icona" title="Torna a carregar" aria-label="Torna a carregar" hidden>⟳</button>
+    <button id="compte" class="icona" title="Compte" aria-label="Compte" hidden>👤</button>
+  </div>
+</header>
+
+<main>
+  <section id="pantalla-entrada" class="targeta" hidden>
+    <h2>Entra amb el compte de DELTA</h2>
+    <p>L'app llegeix i escriu <b>Tasques.csv</b> a la carpeta <code>05-AGENDA</code> del teu OneDrive.</p>
+    <button id="entra" class="principal">Entra amb Microsoft</button>
+  </section>
+
+  <section id="pantalla-config" class="targeta" hidden>
+    <h2>Falta registrar l'app a Microsoft</h2>
+    <p>Posa el <b>clientId</b> a <code>config.js</code> (instruccions a <code>docs/REGISTRE_AZURE.md</code>).</p>
+    <p><a href="?demo">Prova-la amb dades d'exemple</a></p>
+  </section>
+
+  <div id="avisos"></div>
+
+  <section id="pantalla-llista" hidden>
+    <div class="filtres">
+      <input id="f-text" type="search" placeholder="Cerca (client, acció, notes, #Id…)" autocomplete="off">
+      <div class="fila-filtres">
+        <select id="f-client"><option value="">Tots els clients</option></select>
+        <select id="f-prioritat"><option value="">Totes les prioritats</option></select>
+        <select id="f-tipus-tasca"><option value="">Tota mena d'acció</option></select>
+        <select id="f-extern">
+          <option value="">DELTA i externes</option>
+          <option value="no">Només de DELTA</option>
+          <option value="si">Només externes (esperant tercers)</option>
+        </select>
+      </div>
+      <div class="fila-filtres">
+        <label class="xec"><input id="f-vencudes" type="checkbox"> Vençudes o per avui</label>
+        <label class="xec"><input id="f-recordatoris" type="checkbox"> Mostra temes tancats</label>
+      </div>
+    </div>
+    <p id="recompte" class="petit"></p>
+    <div id="seccions"></div>
+  </section>
+</main>
+
+<button id="nova" class="flotant" aria-label="Nova tasca" hidden>＋</button>
+
+<dialog id="dialeg">
+  <form id="formulari" method="dialog">
+    <div class="dialeg-capc">
+      <h2 id="dialeg-titol">Tasca</h2>
+      <button type="button" class="icona" id="tanca-dialeg" aria-label="Tanca">✕</button>
+    </div>
+    <div id="camps"></div>
+    <div id="errors" class="errors" hidden></div>
+    <div class="botons">
+      <button type="submit" class="principal" id="desa">Desa</button>
+      <button type="button" class="ok" id="finalitza" hidden>✓ Finalitzada</button>
+      <button type="button" class="sec" id="anula" hidden>Anul·la</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/msal-browser.min.js"></script>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="magatzem.js"></script>
+<script src="onedrive.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
