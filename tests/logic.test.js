@@ -183,3 +183,18 @@ test('magatzem: conflicte si el fitxer canvia entre la lectura i l’escriptura'
   };
   await assert.rejects(m.modifica('1', { Prioritat: 'Alta' }), (e) => e.status === 412);
 });
+
+test("històric d'estructura antiga: es llegeix tolerant i se'n treu el màxim Id", async () => {
+  const historic = '\uFEFF"Id";"Data";"Descripcio"\r\n"300";"2026-10-01";"a"\r\n"301";"2026-10-02";"b";"camp de més"\r\n"299";"x"\r\n';
+  const { fs, m } = magatzemDeProva([fila({ Id: '10' })], []);
+  fs.fitxers['Tasques_historic_fins_20261105.csv'].text = historic;
+  await m.carrega();
+  assert.strictEqual(m.maxHistoric, 301);
+  assert.deepStrictEqual(m.avisos, []);
+});
+
+test("l'error d'un CSV mal format diu quin fitxer és", async () => {
+  const { fs, m } = magatzemDeProva([fila({ Id: '10' })], []);
+  fs.fitxers['Tasques_resoltes_2026.csv'].text = '"Id";"Accio"\r\n"1"\r\n';
+  await assert.rejects(m.carrega(), /^Error: Tasques_resoltes_2026\.csv: La fila 2/);
+});

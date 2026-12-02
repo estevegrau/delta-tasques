@@ -44,7 +44,9 @@
   /* ---------- CSV ---------- */
 
   // Separador ';', camps entre cometes amb "" com a escapada; accepta CRLF o LF i salts dins de cometes.
-  function parseCSV(text) {
+  // opcions.tolerant: accepta files amb un nombre de camps diferent (per a l'històric, d'estructura antiga).
+  function parseCSV(text, opcions) {
+    var tolerant = !!(opcions && opcions.tolerant);
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     var files = [], fila = [], camp = '', dins = false, i = 0, n = text.length, c;
     while (i < n) {
@@ -67,7 +69,7 @@
     if (!files.length) throw new Error('El CSV és buit');
     var capcalera = files[0];
     var registres = files.slice(1).map(function (f, k) {
-      if (f.length !== capcalera.length) {
+      if (f.length !== capcalera.length && !tolerant) {
         throw new Error('La fila ' + (k + 2) + ' té ' + f.length + ' camps i la capçalera ' + capcalera.length);
       }
       var o = {};
