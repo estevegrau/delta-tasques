@@ -87,3 +87,5 @@ dialog::backdrop { background: rgba(20, 26, 38, .45); }
 #camps label { min-width: 0; }
 #camps input, #camps select, #camps textarea { width: 100%; min-width: 0; }
 @media (max-width: 400px) { #camps, #camps details .graella { grid-template-columns: 1fr; } }
+header h1 { display: flex; align-items: center; gap: 10px; }
+header .logo { width: 30px; height: 30px; }
