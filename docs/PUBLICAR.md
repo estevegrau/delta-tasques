@@ -1,9 +1,9 @@
 # Publicar l'app
 
-1. Crea a GitHub el repositori **públic** `delta-tasques-app` (buit).
-2. Copia-hi els fitxers de l'app: `index.html estil.css app.js logic.js magatzem.js onedrive.js demo.js config.js sw.js manifest.webmanifest icona*.{svg,png} vendor/` i un fitxer buit `.nojekyll`.
-3. A `Settings › Pages` del repositori: *Deploy from a branch*, branca `main`, carpeta `/ (root)`.
-4. L'adreça serà `https://estevegrau.github.io/delta-tasques-app/` (la mateixa que s'ha posat com a URI de redirecció a Microsoft Entra).
-5. Al mòbil, obre l'adreça i fes **Afegeix a la pantalla d'inici**.
+El repositori `delta-tasques` és públic i només conté l'app, mai dades, així que es publica directament amb GitHub Pages:
 
-Quan es canvia l'app, cal tornar a copiar els fitxers i augmentar `VERSIO` a `sw.js`.
+- `Settings › Pages`: *Deploy from a branch*, branca `main`, carpeta `/ (root)`.
+- Adreça: `https://estevegrau.github.io/delta-tasques/` (ha de ser la mateixa URI de redirecció SPA registrada a Microsoft Entra).
+- Al mòbil, obre l'adreça i fes **Afegeix a la pantalla d'inici**. A l'ordinador, icona **Instal·la** d'Edge o Chrome.
+
+Quan es canvia l'app, augmenta `VERSIO` a `sw.js` perquè els dispositius agafin la versió nova.

@@ -34,5 +34,5 @@ L'estructura es llegeix cada vegada del bloc JSON de `ESQUEMA_Tasques.md` (colum
 - Al navegador amb dades d'exemple: `python3 -m http.server 8765` i obre `http://localhost:8765/?demo`.
 
 ## Publicar
-Com a l'EnSolFa, la pàgina es publica en un repositori públic a part (`delta-tasques-app`, GitHub Pages) que només conté els fitxers de l'app, mai dades.
+Es publica amb GitHub Pages des d'aquest mateix repositori (públic, sense dades): `https://estevegrau.github.io/delta-tasques/`.
 Vegeu [docs/PUBLICAR.md](docs/PUBLICAR.md).

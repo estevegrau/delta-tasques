@@ -8,7 +8,7 @@ Per poder-ho fer, Microsoft vol que l'app estigui registrada al directori de DEL
    - Nom: `Tasques DELTA`
    - Tipus de compte: **només comptes d'aquest directori** (*Single tenant*).
    - URI de redirecció: plataforma **Aplicació d'una sola pàgina (SPA)** i l'adreça on es publica l'app:
-     `https://estevegrau.github.io/delta-tasques-app/`
+     `https://estevegrau.github.io/delta-tasques/`
    - Prem **Registra**.
 3. A la pàgina de l'app copia:
    - **Id. de l'aplicació (client)** → `clientId` de `config.js`

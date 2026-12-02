@@ -14,7 +14,7 @@
 
   async function inicia() {
     if (!configurat()) return null;
-    var redirect = location.origin + location.pathname;
+    var redirect = location.origin + location.pathname.replace(/index\.html$/, '');
     msalApp = new msal.PublicClientApplication({
       auth: { clientId: cfg.clientId, authority: cfg.authority, redirectUri: redirect, postLogoutRedirectUri: redirect },
       cache: { cacheLocation: 'localStorage' }
