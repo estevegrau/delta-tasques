@@ -37,7 +37,8 @@
   Magatzem.prototype.llegeixCSV = async function (nom) {
     var f = await this.fs.llegeix(nom);
     if (!f) throw new Error("No s'ha trobat " + nom + ' a la carpeta 05-AGENDA');
-    var p = L.parseCSV(f.text);
+    var p;
+    try { p = L.parseCSV(f.text); } catch (e) { throw new Error(nom + ': ' + e.message); }
     var falten = this.esquema.columnes.filter(function (c) { return p.capcalera.indexOf(c) < 0; });
     if (falten.length) throw new Error(nom + " no té les columnes de l'esquema: " + falten.join(', '));
     this.eTags[nom] = f.eTag; this.textos[nom] = f.text;
@@ -54,7 +55,15 @@
       if (guardat) { max = Math.max(max, parseInt(guardat, 10)); continue; }
       var f = await this.fs.llegeix(noms[i]);
       if (!f) continue;
-      var m = L.maxId(L.parseCSV(f.text).files);
+      var m;
+      try {
+        // L'històric té l'estructura antiga: només en cal l'Id (columna Id o, si no hi és, la primera).
+        var p = L.parseCSV(f.text, { tolerant: true }), col = p.capcalera.indexOf('Id') >= 0 ? 'Id' : p.capcalera[0];
+        m = L.maxId(p.files.map(function (t) { return { Id: t[col] }; }));
+      } catch (e) {
+        this.avisos.push("No s'ha pogut llegir " + noms[i] + ' (' + e.message + "): l'Id nou només té en compte obertes i resoltes.");
+        continue;
+      }
       if (this.cache) this.cache.setItem(clau, String(m)); // l'històric no s'edita mai
       max = Math.max(max, m);
     }

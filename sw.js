@@ -1,5 +1,5 @@
 /* Service worker: guarda l'app perquè s'obri ràpid i es pugui instal·lar. Les dades (Graph) no es guarden mai. */
-var VERSIO = 'tasques-v3';
+var VERSIO = 'tasques-v4';
 var FITXERS = ['./', 'index.html', 'estil.css', 'app.js', 'logic.js', 'magatzem.js', 'onedrive.js', 'demo.js', 'config.js',
   'vendor/msal-browser.min.js', 'manifest.webmanifest', 'icona.svg', 'icona-192.png', 'icona-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSIO).then(function (c) { return c.addAll(FITXERS); })); self.skipWaiting(); });
