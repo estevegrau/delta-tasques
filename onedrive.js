@@ -30,12 +30,25 @@
   function entra() { return msalApp.loginRedirect({ scopes: cfg.scopes, prompt: 'select_account' }); }
   function surt() { return msalApp.logoutRedirect({ account: compte }); }
 
+  // Errors de xarxa reals: no cal tornar a entrar, només reintentar.
+  function esErrorDeXarxa(e) { return e && (e.errorCode === 'no_network_connectivity' || e.errorCode === 'endpoints_resolution_error'); }
+
   async function token() {
     try {
-      return (await msalApp.acquireTokenSilent({ scopes: cfg.scopes, account: compte })).accessToken;
+      var r = await msalApp.acquireTokenSilent({ scopes: cfg.scopes, account: compte });
+      sessionStorage.removeItem('tasques.reentrada');
+      return r.accessToken;
     } catch (e) {
-      if (e instanceof msal.InteractionRequiredAuthError) { await msalApp.acquireTokenRedirect({ scopes: cfg.scopes }); }
-      throw e;
+      // La sessió de Microsoft caduca (a les apps web, al cap d'unes 24 h sense ús) i la renovació silenciosa
+      // pot fallar amb interaction_required, timed_out (iframe bloquejat pel navegador) o altres errors.
+      // En tots aquests casos es torna a entrar amb redirecció, una sola vegada per evitar bucles.
+      if (!esErrorDeXarxa(e) && !sessionStorage.getItem('tasques.reentrada')) {
+        sessionStorage.setItem('tasques.reentrada', '1');
+        await msalApp.acquireTokenRedirect({ scopes: cfg.scopes, account: compte });
+        return new Promise(function () {}); // la pàgina se'n va a Microsoft
+      }
+      sessionStorage.removeItem('tasques.reentrada');
+      throw new Error("No s'ha pogut renovar la sessió de Microsoft (" + (e.errorCode || e.message) + '). Prem 👤 per sortir i torna a entrar.');
     }
   }
 
